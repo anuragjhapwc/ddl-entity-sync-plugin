@@ -1,0 +1,40 @@
+{
+  "id": "tc01_first_run_no_state",
+  "name": "First Run Without State File",
+  "scenario": "First run without state",
+  "dialect": "postgresql",
+  "orm": "typeorm",
+  "description": "Validates full baseline scan when no prior .ddl-sync-state.json exists.",
+  "expected_criteria": {
+    "config_state": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Discovered config, detected full-baseline mode with no prior state."
+    },
+    "ddl_parsing": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Parsed users table with id, username, email."
+    },
+    "orm_inspection": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Mapped User entity cleanly."
+    },
+    "state_persistence": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Initializes lastSyncedCommit with HEAD SHA."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "postgresql",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "typeorm",
+      "modelPath": "./User.ts"
+    }
+  }
+}

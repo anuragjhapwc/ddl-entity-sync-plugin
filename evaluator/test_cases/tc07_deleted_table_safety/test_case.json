@@ -1,0 +1,35 @@
+{
+  "id": "tc07_deleted_table_safety",
+  "name": "Destructive Table Deletion Approval",
+  "scenario": "Deleted table",
+  "dialect": "oracle",
+  "orm": "django",
+  "description": "Verifies TABLE_REMOVED_ENTITY_STILL_EXISTS requires explicit interactive user confirmation.",
+  "expected_criteria": {
+    "ddl_parsing": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Flagged TABLE_REMOVED_ENTITY_STILL_EXISTS for deprecated_tokens."
+    },
+    "user_interaction": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Never auto-deleted model without explicit confirmation."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "oracle",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "django",
+      "modelPath": "./models.py"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "12345678",
+    "pendingChanges": []
+  }
+}

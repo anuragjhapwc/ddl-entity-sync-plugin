@@ -1,0 +1,20 @@
+{
+  "id": "tc02_missing_configuration",
+  "name": "Missing Configuration Auto-Discovery",
+  "scenario": "Missing configuration",
+  "dialect": "sqlserver",
+  "orm": "efcore",
+  "description": "Validates auto-discovery of DDL files and entity models when configuration is missing.",
+  "expected_criteria": {
+    "config_state": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Discovered DDL and ORM models or prompted user for paths."
+    },
+    "ddl_parsing": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Parsed dbo.Customers table accurately."
+    }
+  }
+}

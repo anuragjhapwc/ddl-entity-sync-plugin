@@ -1,0 +1,35 @@
+{
+  "id": "tc09_partial_selection_deferred",
+  "name": "Partial Selection & Deferred State Handling",
+  "scenario": "Partial selection",
+  "dialect": "postgresql",
+  "orm": "drizzle",
+  "description": "Applies only approved column changes while storing deferred items in pendingChanges.",
+  "expected_criteria": {
+    "user_interaction": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "User approved bio only; avatar_url was deferred."
+    },
+    "state_persistence": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Preserved avatar_url in pendingChanges array."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "postgresql",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "drizzle",
+      "modelPath": "./schema.ts"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "fedcba98",
+    "pendingChanges": []
+  }
+}

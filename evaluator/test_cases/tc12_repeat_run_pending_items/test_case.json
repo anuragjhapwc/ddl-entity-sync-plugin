@@ -1,0 +1,36 @@
+{
+  "id": "tc12_repeat_run_pending_items",
+  "name": "Repeat Synchronization Run with Pending Items",
+  "scenario": "Repeat run with pending items",
+  "dialect": "postgresql",
+  "orm": "typeorm",
+  "description": "Merges prior pendingChanges with fresh scan without duplicate entries.",
+  "expected_criteria": {
+    "state_persistence": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Carried middle_name forward and merged title without duplicating middle_name."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "postgresql",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "typeorm",
+      "modelPath": "./User.ts"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "77889900",
+    "pendingChanges": [
+      {
+        "type": "COLUMN_MISMATCH",
+        "table": "users",
+        "column": "middle_name"
+      }
+    ]
+  }
+}

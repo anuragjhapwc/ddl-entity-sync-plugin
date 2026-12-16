@@ -1,0 +1,30 @@
+{
+  "id": "tc16_unsupported_orm_construct",
+  "name": "Unsupported ORM Construct Graceful Handling",
+  "scenario": "Unparseable or unsupported ORM mapping construct",
+  "dialect": "mysql",
+  "orm": "gorm",
+  "description": "Validates that unparseable or unsupported ORM constructs (such as dynamic tag evaluation or custom interface adapters) are flagged as unsupported in pendingChanges rather than crashing or claiming in-sync.",
+  "expected_criteria": {
+    "orm_inspection": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Identified generated column constraint construct as unsupported for automatic entity code generation."
+    },
+    "state_persistence": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Persisted unassessed item into pendingChanges with status 'unsupported' and explanatory reason string."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "mysql",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "gorm",
+      "modelPath": "./user.go"
+    }
+  }
+}

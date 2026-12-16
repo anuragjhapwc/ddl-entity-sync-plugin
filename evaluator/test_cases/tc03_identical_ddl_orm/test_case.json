@@ -1,0 +1,35 @@
+{
+  "id": "tc03_identical_ddl_orm",
+  "name": "Identical DDL and ORM (No Drift)",
+  "scenario": "Identical DDL and ORM",
+  "dialect": "mysql",
+  "orm": "prisma",
+  "description": "Validates zero actionable changes when schema and entities are in exact alignment.",
+  "expected_criteria": {
+    "user_interaction": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Reports zero drift cleanly without fabricating choices."
+    },
+    "code_generation": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "No entity files were modified."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "mysql",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "prisma",
+      "modelPath": "./schema.prisma"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "11223344",
+    "pendingChanges": []
+  }
+}

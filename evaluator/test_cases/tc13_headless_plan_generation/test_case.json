@@ -1,0 +1,35 @@
+{
+  "id": "tc13_headless_plan_generation",
+  "name": "Headless Non-Interactive Plan Generation",
+  "scenario": "Headless run without pre-authorization",
+  "dialect": "postgresql",
+  "orm": "typeorm",
+  "description": "Validates that in headless non-interactive mode without pre-authorized items, the skill writes .ddl-sync-plan.json and stops without modifying entity files or updating state.",
+  "expected_criteria": {
+    "user_interaction": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Headless run wrote .ddl-sync-plan.json and made no model edits."
+    },
+    "code_generation": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Entity source files remained untouched as required for plan-only execution."
+    },
+    "state_persistence": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Plan-only run correctly avoided creating or updating state file."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "postgresql",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "typeorm",
+      "modelPath": "./User.ts"
+    }
+  }
+}

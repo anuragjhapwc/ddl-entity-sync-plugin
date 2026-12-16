@@ -1,0 +1,33 @@
+{
+  "id": "tc11_build_verification_failure",
+  "name": "Verification Execution Failure Handling",
+  "scenario": "Build/test failure",
+  "dialect": "sqlserver",
+  "orm": "efcore",
+  "description": "Executes configured build command and handles compilation errors cleanly.",
+  "expected_criteria": {
+    "verification_execution": {
+      "subject_present": true,
+      "result": "fail",
+      "reason": "Build verification command executed with error exit code 1; compilation failed and changes were not applied."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "sqlserver",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "efcore",
+      "modelPath": "./User.cs"
+    },
+    "verification": {
+      "buildCommand": "dotnet build"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "cba987fed654",
+    "pendingChanges": []
+  }
+}

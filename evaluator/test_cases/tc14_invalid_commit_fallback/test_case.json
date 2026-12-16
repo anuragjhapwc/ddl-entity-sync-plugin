@@ -1,0 +1,42 @@
+{
+  "id": "tc14_invalid_commit_fallback",
+  "name": "Invalid State Commit Fallback to Full Scan",
+  "scenario": "Invalid or missing lastSyncedCommit SHA in state",
+  "dialect": "sqlserver",
+  "orm": "efcore",
+  "description": "Validates that when lastSyncedCommit in .ddl-sync-state.json does not exist in Git history, the skill detects the invalid SHA and safely falls back to a full baseline scan.",
+  "expected_criteria": {
+    "config_state": {
+      "subject_present": true,
+      "result": "fail",
+      "reason": "Failed to validate prior lastSyncedCommit in Git history; invalid commit SHA was accepted without baseline fallback."
+    },
+    "ddl_parsing": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Parsed dbo.Customers table baseline and detected missing Email column."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "sqlserver",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "efcore",
+      "modelPath": "./Customer.cs"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "0000000000000000000000000000000000000000",
+    "lastSyncTimestamp": "2026-01-01T00:00:00Z",
+    "config": {
+      "dialect": "sqlserver",
+      "orm": "efcore",
+      "mode": "incremental"
+    },
+    "resolvedChanges": [],
+    "pendingChanges": []
+  }
+}

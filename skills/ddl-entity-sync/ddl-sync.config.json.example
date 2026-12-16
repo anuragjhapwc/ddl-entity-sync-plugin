@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "ddl-entity-sync-config",
+  "database": {
+    "dialect": "sqlserver",
+    "ddlPath": "./db/ddl",
+    "fileExtension": ".sql",
+    "git": {
+      "repoPath": "./",
+      "branch": "main",
+      "remote": "origin",
+      "fetchOnRun": false
+    }
+  },
+  "orm": {
+    "type": "efcore",
+    "modelPath": "./src/Persistence",
+    "language": "csharp",
+    "namingConvention": "pascal_to_snake",
+    "customPatterns": {
+      "tableRegex": "class\\s+(\\w+)",
+      "columnRegex": "public\\s+\\w+\\s+(\\w+)"
+    }
+  },
+  "rules": {
+    "ignoreSchemas": ["sys", "cdc", "migration"],
+    "ignoreTables": ["__EFMigrationsHistory", "flyway_schema_history", "schema_migrations"],
+    "ignoreColumns": {
+      "global": ["CreatedBy", "ModifiedBy", "ledger_start_transaction_id"],
+      "bySchema": {
+        "ref": ["created_by", "modified_by"]
+      }
+    }
+  },
+  "verification": {
+    "buildCommand": "dotnet build",
+    "testCommand": "dotnet test"
+  },
+  "stateFile": ".ddl-sync-state.json"
+}

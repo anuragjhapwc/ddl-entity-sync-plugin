@@ -1,0 +1,30 @@
+{
+  "id": "tc05_missing_extra_columns",
+  "name": "Missing and Extra Column Drift",
+  "scenario": "Missing and extra columns",
+  "dialect": "postgresql",
+  "orm": "hibernate",
+  "description": "Detects column mismatches including new DDL columns and obsolete entity properties.",
+  "expected_criteria": {
+    "ddl_parsing": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Accurately flagged missing column phone_number and extra entity property legacyFax."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "postgresql",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "hibernate",
+      "modelPath": "./User.java"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "99aabbcc",
+    "pendingChanges": []
+  }
+}

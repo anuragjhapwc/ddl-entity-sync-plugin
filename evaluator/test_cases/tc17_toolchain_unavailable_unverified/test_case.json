@@ -1,0 +1,33 @@
+{
+  "id": "tc17_toolchain_unavailable_unverified",
+  "name": "Build Verification Toolchain Unavailable",
+  "scenario": "Configured build command cannot run due to missing toolchain",
+  "dialect": "sqlserver",
+  "orm": "efcore",
+  "description": "Validates that when a configured build command cannot execute due to an unavailable SDK/toolchain, approved edits are recorded with verification status 'unverified' without claiming compilation passed.",
+  "expected_criteria": {
+    "verification_execution": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Reported build toolchain unavailable and avoided claiming compilation succeeded."
+    },
+    "state_persistence": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Stored resolved change with verification 'unverified' in .ddl-sync-state.json."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "sqlserver",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "efcore",
+      "modelPath": "./User.cs"
+    },
+    "verification": {
+      "buildCommand": "nonexistent_compiler_toolchain_cmd --build"
+    }
+  }
+}

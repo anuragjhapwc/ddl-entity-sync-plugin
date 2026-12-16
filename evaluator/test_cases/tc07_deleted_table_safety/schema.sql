@@ -1,0 +1,1 @@
+-- Table deprecated_tokens removed from DDL

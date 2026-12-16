@@ -1,0 +1,1 @@
+CREATE TABLE dbo.Users (UserId INT PRIMARY KEY);

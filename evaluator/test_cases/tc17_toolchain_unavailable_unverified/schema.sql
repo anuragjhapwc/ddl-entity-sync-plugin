@@ -1,0 +1,5 @@
+CREATE TABLE dbo.Users (
+    Id INT PRIMARY KEY,
+    Username NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(255) NULL
+);

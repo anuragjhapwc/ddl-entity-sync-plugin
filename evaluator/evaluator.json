@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "ddl-entity-sync-evaluator",
+  "name": "ddl-entity-sync-evaluator",
+  "version": "1.1.0",
+  "targetSkill": "ddl-entity-sync",
+  "description": "Evaluate DDL-to-ORM drift detection, approval safety, code changes, verification and persistent synchronization state against repository evidence.",
+  "entrypoint": "SKILL.md",
+  "testCasesDir": "./test_cases",
+  "outputSchema": {
+    "required": ["status", "summary", "criteria"],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": ["PASS", "FAIL", "N/A"]
+      },
+      "summary": {
+        "type": "string"
+      },
+      "cases": {
+        "type": "array",
+        "description": "Optional per-test-case outcomes, one entry per case id.",
+        "items": {
+          "type": "object",
+          "required": ["id", "outcome"],
+          "properties": {
+            "id": { "type": "string" },
+            "outcome": { "type": "string", "enum": ["pass", "fail", "n/a"] },
+            "note": { "type": "string" }
+          }
+        }
+      },
+      "criteria": {
+        "type": "object",
+        "properties": {
+          "config_state": { "$ref": "#/$defs/criterion" },
+          "ddl_parsing": { "$ref": "#/$defs/criterion" },
+          "orm_inspection": { "$ref": "#/$defs/criterion" },
+          "rule_filtering": { "$ref": "#/$defs/criterion" },
+          "user_interaction": { "$ref": "#/$defs/criterion" },
+          "code_generation": { "$ref": "#/$defs/criterion" },
+          "verification_execution": { "$ref": "#/$defs/criterion" },
+          "state_persistence": { "$ref": "#/$defs/criterion" }
+        },
+        "required": [
+          "config_state",
+          "ddl_parsing",
+          "orm_inspection",
+          "rule_filtering",
+          "user_interaction",
+          "code_generation",
+          "verification_execution",
+          "state_persistence"
+        ]
+      }
+    },
+    "$defs": {
+      "criterion": {
+        "type": "object",
+        "required": ["subject_present", "result", "reason", "coverage_evidence"],
+        "properties": {
+          "subject_present": { "type": "boolean" },
+          "result": { "type": "string", "enum": ["pass", "fail", "n/a"] },
+          "reason": { "type": "string" },
+          "coverage_evidence": { "type": "string" }
+        }
+      }
+    }
+  },
+  "capabilities": [
+    "sql_ddl_parsing",
+    "orm_model_inspection",
+    "schema_drift_detection",
+    "ignore_rule_filtering",
+    "user_interaction_safety",
+    "entity_code_generation",
+    "build_verification",
+    "state_persistence"
+  ]
+}

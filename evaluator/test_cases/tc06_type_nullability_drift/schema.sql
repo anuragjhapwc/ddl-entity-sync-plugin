@@ -1,0 +1,4 @@
+CREATE TABLE dbo.Accounts (
+    AccountId BIGINT NOT NULL PRIMARY KEY,
+    Balance DECIMAL(18,4) NOT NULL
+);

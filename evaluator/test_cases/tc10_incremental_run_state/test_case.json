@@ -1,0 +1,35 @@
+{
+  "id": "tc10_incremental_run_state",
+  "name": "Incremental Git Synchronization Run",
+  "scenario": "Incremental run",
+  "dialect": "mysql",
+  "orm": "gorm",
+  "description": "Executes git incremental diff using lastSyncedCommit SHA.",
+  "expected_criteria": {
+    "config_state": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Passed --since abc123def456 to diff runner."
+    },
+    "state_persistence": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Updated lastSyncedCommit to fresh HEAD SHA upon completion."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "mysql",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "gorm",
+      "modelPath": "./user.go"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "abc123def456",
+    "pendingChanges": []
+  }
+}

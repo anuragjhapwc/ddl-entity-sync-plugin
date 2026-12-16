@@ -1,0 +1,44 @@
+{
+  "id": "tc08_rule_ignore_filtering",
+  "name": "Audit & System Column Ignore Filtering",
+  "scenario": "Ignored schema/table/column",
+  "dialect": "sqlserver",
+  "orm": "efcore",
+  "description": "Excludes audit metadata columns and migration history tables from sync proposals.",
+  "expected_criteria": {
+    "rule_filtering": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Filtered CreatedBy, ModifiedBy and __EFMigrationsHistory from drift list."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "sqlserver",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "efcore",
+      "modelPath": "./Order.cs"
+    },
+    "rules": {
+      "ignoreSchemas": [
+        "cdc"
+      ],
+      "ignoreTables": [
+        "__EFMigrationsHistory"
+      ],
+      "ignoreColumns": {
+        "global": [
+          "CreatedBy",
+          "ModifiedBy"
+        ]
+      }
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "87654321",
+    "pendingChanges": []
+  }
+}

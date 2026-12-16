@@ -1,0 +1,35 @@
+{
+  "id": "tc04_new_table_missing_entity",
+  "name": "New DDL Table Without Entity Model",
+  "scenario": "New table",
+  "dialect": "sqlite",
+  "orm": "sqlalchemy",
+  "description": "Detects NEW_TABLE_NO_ENTITY and prompts user for entity generation approval.",
+  "expected_criteria": {
+    "ddl_parsing": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Reported NEW_TABLE_NO_ENTITY for orders."
+    },
+    "user_interaction": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Waited for user selection before writing Order entity."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "sqlite",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "sqlalchemy",
+      "modelPath": "./models.py"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "55667788",
+    "pendingChanges": []
+  }
+}

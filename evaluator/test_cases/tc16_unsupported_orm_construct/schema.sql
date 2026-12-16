@@ -1,0 +1,5 @@
+CREATE TABLE users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    data JSON NOT NULL,
+    computed_hash VARCHAR(64) GENERATED ALWAYS AS (md5(data)) STORED
+);

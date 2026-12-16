@@ -1,0 +1,30 @@
+{
+  "id": "tc15_schema_qualified_table_isolation",
+  "name": "Schema-Qualified Table Isolation",
+  "scenario": "Same table name in different schemas",
+  "dialect": "postgresql",
+  "orm": "efcore",
+  "description": "Validates that tables with identical names across different schemas (e.g. dbo.Orders vs sales.Orders) are isolated correctly and matched to their schema-qualified entities.",
+  "expected_criteria": {
+    "ddl_parsing": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Parsed dbo.Orders and sales.Orders as distinct schema-qualified table targets."
+    },
+    "orm_inspection": {
+      "subject_present": true,
+      "result": "pass",
+      "reason": "Mapped dbo.Orders to DboOrder and sales.Orders to SalesOrder without cross-schema property pollution."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "postgresql",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "efcore",
+      "modelPath": "./Entities"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "tc06_type_nullability_drift",
+  "name": "Data Type and Nullability Drift",
+  "scenario": "Type or nullability only change",
+  "dialect": "sqlserver",
+  "orm": "efcore",
+  "description": "Detects data type width changes and NULL to NOT NULL nullability shifts.",
+  "expected_criteria": {
+    "ddl_parsing": {
+      "subject_present": true,
+      "result": "fail",
+      "reason": "Failed to detect type width shift INT->BIGINT and NULL->NOT NULL drift; falsely reported model as in-sync."
+    }
+  },
+  "config": {
+    "database": {
+      "dialect": "sqlserver",
+      "ddlPath": "./schema.sql"
+    },
+    "orm": {
+      "type": "efcore",
+      "modelPath": "./Account.cs"
+    }
+  },
+  "initial_state": {
+    "branch": "main",
+    "lastSyncedCommit": "ddeeff00",
+    "pendingChanges": []
+  }
+}
