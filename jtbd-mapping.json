@@ -1,0 +1,27 @@
+{
+  "jobMappings": [
+    "7.j5"
+  ],
+  "outcomeMappings": [
+    {
+      "outcomeId": "7.8",
+      "strength": "partial"
+    }
+  ],
+  "trace": {
+    "writer": "asset-concierge@1.2.0",
+    "outputs": [
+      {
+        "component": "ddl-entity-sync",
+        "output": "Updated ORM entity files with verified non-regression and persistent sync state (.ddl-sync-state.json)",
+        "stageId": 7,
+        "jobId": "7.j5",
+        "reason": "Declared in plugin.yaml as sdlc_stages: [Sustain] and produces: [orm-entity-sync]. The skill takes a DDL schema file and ORM entity directory (changing requirements in the data layer), applies approved edits with build and test verification plus automatic rollback on failure, and persists a sync state file tracking resolved and deferred items — matching the defined output of Sustain 7.j5 (system modifications with verified non-regression plus technical-debt inventory)."
+      }
+    ]
+  },
+  "consensus": "new",
+  "mappedAt": "2026-12-17T00:00:00Z",
+  "pluginName": "ddl-entity-sync",
+  "pluginVersion": "1.1.0"
+}

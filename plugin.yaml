@@ -1,6 +1,11 @@
 name: ddl-entity-sync
-version: 1.1.0
-description: Diff and synchronize database DDL schema definitions with application ORM models/entities across SQL Server, PostgreSQL, MySQL, SQLite and Oracle, and ORMs such as EF Core, TypeORM, Prisma, SQLAlchemy, Hibernate, Django, Drizzle and GORM.
+description: "Takes a DDL schema file and an ORM entity directory, detects schema drift, presents numbered change proposals for human approval, applies approved edits with style-preserving code generation, verifies the build and rolls back on failure, and writes a persistent sync state file keyed on git commit SHA. Triggers: sync DDL to ORM, check for schema drift, ddl-sync."
+type: plugin
+offering: "Custom Application Development & Testing"
+repoUrl: "https://github.com/anuragjhapwc/ddl-entity-sync-plugin"
+sdlc_stages:
+  - Sustain
+version: "1.1.0"
 keywords:
   - ddl
   - orm
@@ -9,3 +14,31 @@ keywords:
   - entity
   - sync
   - drift
+members:
+  - skills/ddl-entity-sync
+llmCompatibility:
+  - all
+cloudProviders:
+  - cloud-agnostic
+sectors:
+  - general
+orchestrationFramework:
+  - claude-code
+businessArea:
+  - engineering
+languages:
+  - typescript
+  - python
+  - java
+  - csharp
+  - go
+integrations:
+  - github
+maturity: production
+engagementTypes:
+  - brownfield
+  - general
+jtbd:
+  components:
+    ddl-entity-sync:
+      produces: [orm-entity-sync]

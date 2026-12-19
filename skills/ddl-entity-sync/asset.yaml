@@ -1,0 +1,5 @@
+name: "ddl-entity-sync"
+description: "Takes a DDL schema file and an ORM entity directory, detects schema drift between the database definition and application entity code, presents numbered change proposals for human approval with destructive-change deferral by default, applies approved edits with style-preserving code generation across EF Core, TypeORM, Prisma, SQLAlchemy, Django, Hibernate, Drizzle and GORM, runs build and test verification with automatic rollback on failure, and writes a persistent sync state file keyed on git commit SHA. Use when DDL migration files have changed and ORM entity classes must be brought back in line. Triggers: sync DDL to ORM, check for schema drift, ddl-sync."
+type: skill
+offering: "Custom Application Development & Testing"
+version: "1.1.0"
